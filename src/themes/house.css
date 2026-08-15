@@ -1,0 +1,93 @@
+/* House style, ported from ~/.claude/md2pdf/style.tex so nothing is lost in the
+   move off xelatex. Layered on top of github-light: same structure, own palette.
+   Loaded after _base-print.css, so it wins on conflicts. */
+
+:root {
+  --bullet-blue: #2563eb;
+  --bullet-gray: #6b7280;
+  --heading-navy: #1e3a5f;
+  --rule-gray: #d1d5db;
+}
+
+/* --- headings: navy, ruled sections --- */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  color: var(--heading-navy);
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+  border-bottom: 0.6pt solid var(--rule-gray);
+  padding-bottom: 0.3em;
+}
+
+/* titlespacing*{\section}{0pt}{1.4em}{0.7em} */
+.markdown-body h2 {
+  margin-top: 1.4em;
+  margin-bottom: 0.7em;
+}
+
+/* --- lists: breathing room, hierarchy-distinct coloured markers --- */
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.5em;
+}
+
+.markdown-body li + li {
+  margin-top: 4pt;
+}
+
+.markdown-body ul {
+  list-style: none;
+}
+
+.markdown-body ul > li {
+  position: relative;
+}
+
+.markdown-body ul > li::before {
+  position: absolute;
+  left: -1.1em;
+  color: var(--bullet-blue);
+  content: "\2022";
+  font-size: 0.9em;
+}
+
+.markdown-body ul ul > li::before {
+  color: var(--bullet-gray);
+  content: "\2013";
+}
+
+.markdown-body ul ul ul > li::before {
+  color: var(--bullet-gray);
+  content: "\2217";
+}
+
+/* Task lists supply their own checkbox marker. */
+.markdown-body ul > li.task-list-item::before {
+  content: none;
+}
+
+.markdown-body ol {
+  padding-left: 1.8em;
+}
+
+.markdown-body ol > li::marker {
+  color: var(--bullet-blue);
+  font-weight: 700;
+}
+
+/* --- tables: taller rows (\arraystretch{1.3}) --- */
+.markdown-body table th,
+.markdown-body table td {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
+.markdown-body table th {
+  color: var(--heading-navy);
+}

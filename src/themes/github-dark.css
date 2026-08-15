@@ -1,0 +1,32 @@
+/* Dark mode. _base-print.css forces a white page so light themes print
+   predictably; this reasserts the dark ground for the page box, the body, and
+   the error/missing-asset surfaces that were tuned against white. */
+
+/* The root element's background is what propagates to the print canvas, so the
+   page margins stay white unless html is painted too - body alone is not enough
+   once _base-print.css has given body an explicit colour. */
+html,
+body {
+  background: #0d1117;
+}
+
+.markdown-body {
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+.mermaid.md2pdf-error {
+  border-color: #f85149;
+  background: #2d1214;
+}
+.mermaid.md2pdf-error .md2pdf-error-title {
+  color: #ff7b72;
+}
+
+.markdown-body img[data-md2pdf-missing] {
+  border-color: #f85149;
+  background: #2d1214;
+}
+.markdown-body img[data-md2pdf-missing]::after {
+  color: #ff7b72;
+}

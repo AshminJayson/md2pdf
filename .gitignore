@@ -1,0 +1,5 @@
+node_modules/
+out/
+
+# Absolute paths to private documents used as local acceptance tests.
+test/real-world.local.json
